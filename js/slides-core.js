@@ -9,14 +9,14 @@
   const S = window.SLIDES = [];
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const IMG = (n) => `url(assets/img/${n}.jpg)`;
-  const G = { intro: 'Introduction', how: 'How energy devices work', types: 'Types of energy-based surgery', comp: 'Complications', care: 'Best nursing practices', end: 'Post-test and close' };
+  const G = { intro: 'Introduction', how: 'How energy devices work', types: 'Types of energy-based surgery', comp: 'Complications', care: 'Best nursing practices', gen: 'The unified energy system', end: 'Post-test and close' };
 
   window.POV_COURSE = {
     cover: {
       eyebrow: 'S.P.A.R.K.S. · Module 5', title: [['Energy device'], ['management', 'in1']], size: 88,
       sub: 'The principles behind the energy devices used in the operating room.',
       photo: 'assets/img/cover.jpg', pos: '28% center', go: 'Start the module',
-      meta: [['25', 'minutes, narrated'], ['40', 'short screens and a post-test'], ['CC', 'captions and a transcript in the player']]
+      meta: [['27', 'minutes, narrated'], ['45', 'short screens and a post-test'], ['CC', 'captions and a transcript in the player']]
     }
   };
 
@@ -138,7 +138,7 @@
       id: o.id, sb: o.sb, grp: G.types, menu: o.menu, vo: [['Narration', o.vo]],
       build(ctx) {
         const pic = photoPnl(o.photo, o.pos, 0, 0, 440, 720, 'l');
-        const hd = at(h('div', { class: 'abs' }, h('p', { class: 'eyebrow red' }, 'Types of energy-based surgery'), h('h1', { class: 'dh', style: { fontSize: '84px' } }, o.lines.map(([t, c]) => h('span', { class: c || '' }, t)))), 508, 150, 720);
+        const hd = at(h('div', { class: 'abs' }, h('p', { class: 'eyebrow red' }, 'Types of energy-based surgery'), h('h1', { class: 'dh', style: { fontSize: (o.size || 84) + 'px' } }, o.lines.map(([t, c]) => h('span', { class: c || '' }, t)))), 508, 150, 720);
         const track = at(h('div', { class: 'abs ttrack', role: 'list', 'aria-label': 'The four energy types' },
           TYPES.map((t, i) => h('div', { class: 'tstep' + (i === o.i ? ' on' : i < o.i ? ' past' : ''), role: 'listitem', 'aria-current': i === o.i ? 'step' : null }, h('span', { class: 'n', 'aria-hidden': 'true' }, '0' + (i + 1)), h('span', null, t)))), 508, 470, 716);
         ctx.stage.append(pic, hd, track);
@@ -253,7 +253,7 @@
 
   /* ====================== B. How energy devices work ====================== */
   divider({
-    id: 'how-it-works', sb: '5.6', grp: G.how, menu: 'How energy-based devices work', vo: 'sec-b', n: '01', eyebrow: 'Section 1 of 4',
+    id: 'how-it-works', sb: '5.6', grp: G.how, menu: 'How energy-based devices work', vo: 'sec-b', n: '01', eyebrow: 'Section 1 of 5',
     lines: [['What are energy-based'], ['devices and how do', 'in1'], ['they work?']], size: 54, photo: 'or-team', pos: '50% 30%',
     items: ['The basic principles of electricity', 'What electrosurgery is', 'How heat and waveforms change the effect on tissue']
   });

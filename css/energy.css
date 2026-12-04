@@ -294,7 +294,28 @@
 .pov .sortfin .big { font: 400 34px/1.1 "Johnson Display", Georgia, serif; margin-bottom: 6px; }
 .pov .sortfin p { font-size: 21px; line-height: 1.4; color: #3A3532; } .pov .sortfin .big { color: #000; }
 
-/* ---------- 5.40 post-test ---------- */
+/* ---------- 5.37 advanced energy panel ---------- */
+.pov .ckrow .tag { display: block; font: 700 17px/1.2 "Johnson Text", Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #3A3532; margin-bottom: 5px; }
+.pov .advcol .ckrow.hot { margin-top: 14px; padding: 14px 16px 15px; background: #fff; border: 0; border-left: 6px solid var(--red); }
+.pov .advcol .ckrow.hot .tag { color: var(--red-dk); }
+.pov .advcol .ckrow.hot .ck { background: var(--red); }
+
+/* ---------- 5.26 clip disclaimer ---------- */
+.pov .clipnote { border-top: 1.5px solid #000; padding-top: 10px; }
+.pov .clipnote b { color: #000; }
+
+/* ---------- 5.41 to 5.43 the unified energy system ---------- */
+.pov .units text { font: 600 20px "Johnson Text", Arial, sans-serif; fill: #000; }
+.pov .unitcap { font-size: 22px; line-height: 1.36; font-weight: 600; }
+.pov .kinds4 { gap: 10px 8px; }
+.pov .kinds4 p { width: 100%; margin: 0 0 2px; }
+.pov .kinds4 .fchip { padding: 8px 12px; }
+.pov .flowstep.unit { align-items: start; }
+.pov .vdot.static.none { visibility: hidden; }
+.pov .helpcol .colhd { display: flex; align-items: baseline; gap: 12px; font-size: 21px; }
+.pov .helpcol .colhd .kn { font-size: 40px; letter-spacing: 0; text-transform: none; }
+
+/* ---------- 5.44 post-test ---------- */
 .pov .qtop { display: flex; align-items: center; justify-content: space-between; }
 .pov .qtop .eyebrow { margin: 0; }
 .pov .pip.now { border-color: var(--red); box-shadow: 0 0 0 3px rgba(235,23,0,.22); }
@@ -316,7 +337,7 @@
 .pov .revlink .go { display: inline-flex; align-items: center; gap: 6px; flex: none; color: var(--red-dk); font-weight: 700; } .pov .revlink .go svg { width: 18px; height: 18px; }
 .pov .revlink:hover .go { text-decoration: underline; }
 
-/* ---------- 5.41 references ---------- */
+/* ---------- 5.45 references ---------- */
 .pov .reflist { margin: 0; padding: 0 20px 0 36px; overflow-y: auto; font-size: 20px; line-height: 1.4; }
 .pov .reflist li { padding: 10px 0 12px; border-bottom: 1px solid #C1BBB3; }
 .pov .reflist .pending { list-style: none; margin: 18px 0 0 -36px; padding: 16px 18px; border: 1.5px dashed #81766F; font-weight: 600; }

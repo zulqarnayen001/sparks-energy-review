@@ -1,12 +1,12 @@
-/* S.P.A.R.K.S. Module 5: sections D to F: complications, best nursing practices, post-test and close
-   (storyboard screens 5.28 to 5.42). */
+/* S.P.A.R.K.S. Module 5: sections D to G: complications, best nursing practices, the unified energy system,
+   post-test and close (storyboard screens 5.28 to 5.46). */
 (function () {
   'use strict';
   const { h, ICON, S, G, reduced, IMG, at, pnl, photoPnl, dh, head, doneMark, svg, fine, krow, ckrow, add, divider } = E;
 
   /* ====================== D. Complications of surgical energy devices ====================== */
   divider({
-    id: 'complications', sb: '5.28', grp: G.comp, menu: 'Complications of surgical energy devices', vo: 'sec-d', n: '03', eyebrow: 'Section 3 of 4',
+    id: 'complications', sb: '5.28', grp: G.comp, menu: 'Complications of surgical energy devices', vo: 'sec-d', n: '03', eyebrow: 'Section 3 of 5',
     lines: [['Complications of'], ['surgical energy', 'in1'], ['devices']], size: 62, photo: 'or-nurse', pos: '60% 30%', ph: 300,
     items: ['Unintended thermal spread', 'Stray current and alternate-site burns', 'Implanted electronic devices', 'Operating room fire', 'Surgical smoke']
   });
@@ -145,7 +145,7 @@
 
   /* ====================== E. Best nursing practices ====================== */
   divider({
-    id: 'best-practices', sb: '5.35', grp: G.care, menu: 'Best nursing practices in the operating room', vo: 'sec-e', n: '04', eyebrow: 'Section 4 of 4',
+    id: 'best-practices', sb: '5.35', grp: G.care, menu: 'Best nursing practices in the operating room', vo: 'sec-e', n: '04', eyebrow: 'Section 4 of 5',
     lines: [['Best nursing practices'], ['in the operating room', 'in1']], size: 52, photo: 'gown', pos: '40% 30%',
     items: ['Before surgery', 'During surgery', 'After surgery']
   });
@@ -175,13 +175,14 @@
       const hd = head('Best nursing practices · 2 of 3', 'red', [['During surgery']], 56, 56, 36, 700);
       const all = ['<b>Confirm power settings</b>; use the lowest setting that works', '<b>Footswitch</b> close to the user', '<b>Return electrode</b> in uniform contact; remove eschar from the tip', '<b>Smoke evacuation</b> close to the surgical site', '<b>Idle devices in an insulated holster</b>, never on the drapes', '<b>No activation</b> near flammable material'].map(ckrow);
       const col1 = at(h('div', { class: 'abs' }, h('p', { class: 'colhd' }, 'All energy devices'), all), 56, 164, 580);
-      const gray = pnl('gray', 680, 144, 600, 380, 'r');
-      const us = ['<b>The blade stays hot</b>: avoid vital structures; cool the tip as the instructions for use direct', '<b>Alert the surgeon</b> to metal clips, staples or trocars near the active jaws'].map(ckrow);
-      const col2 = at(h('div', { class: 'abs' }, h('p', { class: 'colhd' }, 'For ultrasonic devices'), us), 716, 164, 508);
+      const gray = pnl('gray', 680, 144, 600, 440, 'r');
+      const us = ['<span class="tag">Advanced bipolar and ultrasonic</span><b>Alert the surgeon</b> to metal clips, staples or trocars near the active jaws', '<span class="tag">Ultrasonic</span><b>The blade stays hot</b>: avoid vital structures; cool the tip as the instructions for use direct'].map(ckrow);
+      us[1].classList.add('hot');
+      const col2 = at(h('div', { class: 'abs advcol' }, h('p', { class: 'colhd' }, 'For advanced energy devices'), us), 716, 164, 508);
       st.append(hd, col1, gray, col2);
       ctx.timeline('during', { pre: [[gray, 0.2]], 0: [hd, [col1, 0.8]], 1: [all[0]], 2: [all[1]], 3: [all[2]], 4: [all[3]], 5: [all[4], [all[5], 5.6]], 6: [col2], 7: [us[0]], 8: [us[1]] });
     },
-    notes: { build: ['The ultrasonic points sit in their own panel, so the main checklist stays correct for every device type.'] }
+    notes: { build: ['After the review: the panel is now "For advanced energy devices". The metal alert comes first, for both advanced bipolar and ultrasonic; the hot blade follows, highlighted for ultrasonic.', 'These points sit in their own panel, so the main checklist stays correct for every device type.'] }
   });
 
   /* 5.38 after surgery */
@@ -269,9 +270,85 @@
     notes: { build: ['Drag each card to a phase, or use the three buttons (the keyboard and touch alternative).', 'A wrong choice gives a one-line reason and the card stays for another try.'] }
   });
 
-  /* ====================== F. Post-test and close ====================== */
+  /* ====================== F. The unified energy system ====================== */
+  divider({
+    id: 'unified-system', sb: '5.40', grp: G.gen, menu: 'The unified energy system', vo: 'sec-f', n: '05', eyebrow: 'Section 5 of 5',
+    lines: [['The unified'], ['energy system', 'in1']], size: 62, photo: 'or-monitor', pos: '30% 30%',
+    items: ['Challenges in the operating room', 'One system for every energy type', 'How it helps the OR team'],
+    notes: { build: ['After the review: the generator topic is now its own section at the end of the module, before the post-test.', 'Written from the supplied reference deck. No product or brand name is shown or spoken.'] }
+  });
 
-  /* 5.40 post-test: 10 questions drawn from the 20-question bank, by group */
+  /* 5.41 challenges in the operating room */
+  const UNIT = (x, y, n) => `<g><rect x="${x}" y="${y}" width="250" height="104" rx="6" fill="#fff" stroke="#000" stroke-width="2.5"/><rect x="${x + 18}" y="${y + 18}" width="104" height="44" fill="#F1EFED" stroke="#81766F" stroke-width="1.5"/><circle cx="${x + 168}" cy="${y + 40}" r="15" fill="none" stroke="#000" stroke-width="2.5"/><circle cx="${x + 212}" cy="${y + 40}" r="15" fill="none" stroke="#000" stroke-width="2.5"/><circle cx="${x + 28}" cy="${y + 82}" r="6" fill="#EB1700"/><circle cx="${x + 50}" cy="${y + 82}" r="6" fill="#000"/><circle cx="${x + 72}" cy="${y + 82}" r="6" fill="#81766F"/><text x="${x - 16}" y="${y + 58}" text-anchor="end">${n}</text></g>`;
+  const SOCKET = (x, y) => `<g><rect x="${x}" y="${y}" width="40" height="52" rx="5" fill="#fff" stroke="#000" stroke-width="2.5"/><path d="M${x + 13} ${y + 16} V${y + 26} M${x + 27} ${y + 16} V${y + 26}" stroke="#000" stroke-width="3" stroke-linecap="round"/><circle cx="${x + 20}" cy="${y + 38}" r="3.5" fill="#000"/></g>`;
+  const SEVERAL = `
+    ${UNIT(120, 20, 'Generator 1')}${UNIT(120, 150, 'Generator 2')}
+    <path d="M370 72 H410 q24 0 24 24 V260 q0 24 24 24 H470" fill="none" stroke="#B81200" stroke-width="5" stroke-linecap="round"/>
+    <path d="M370 202 H392 q18 0 18 18 V352 q0 22 22 22 H470" fill="none" stroke="#B81200" stroke-width="5" stroke-linecap="round"/>
+    ${SOCKET(470, 258)}${SOCKET(470, 348)}
+    <text x="512" y="430" text-anchor="end">Power outlets</text>`;
+  add({
+    id: 'generator-challenges', sb: '5.41', grp: G.gen, menu: 'Challenges in the operating room', vo: [['Narration', 'gen-why']],
+    build(ctx) {
+      const st = ctx.stage;
+      const hd = head('With several energy generators', 'red', [['Challenges in the'], ['operating room', 'in1 r']], 54, 56, 40, 640);
+      const rows = [['Space', 'Several generators, and other equipment, take up valuable room around the table.'], ['Set-up', 'Preparing several systems takes time before surgery and adds stress for the team.'], ['During surgery', 'More complex troubleshooting, less familiar units, and interruptions when devices are changed.']].map(([a, b], i) => krow('0' + (i + 1), a, b, 'slim'));
+      const list = at(h('div', { class: 'abs' }, rows), 56, 212, 640);
+      const gray = pnl('gray', 760, 0, 520, 720, 'r');
+      const art = at(svg('0 0 540 450', SEVERAL, 'units', 'Two separate generators, each with its own controls and its own power cord to a wall outlet.'), 774, 96, 492);
+      const cap = at(h('p', { class: 'abs kl unitcap' }, 'Each generator has its own controls and its own power cord.'), 808, 536, 424);
+      st.append(hd, list, gray, art, cap);
+      ctx.timeline('gen-why', { pre: [[gray, 0.05], [art, 0.4]], 0: [hd], 1: [[cap, 1.0]], 2: [rows[0]], 4: [rows[1]], 6: [rows[2]] });
+    },
+    notes: { build: ['After the review: new screen, from slide 2 of the supplied reference deck ("Challenges in the OR").', 'The drawing is a plain diagram made for the module.'], flags: ['The statistics on that slide are left out: they come from pre-clinical usability studies and need their footnotes. They can be added with the footnotes.'] }
+  });
+
+  /* 5.42 one system for every energy type */
+  add({
+    id: 'unified-what', sb: '5.42', grp: G.gen, menu: 'One system for every energy type', vo: [['Narration', 'gen-what']],
+    build(ctx) {
+      const st = ctx.stage;
+      const dot = (n, x, y) => h('span', { class: 'vdot', style: { left: x + '%', top: y + '%' }, 'aria-hidden': 'true' }, n);
+      const dots = [dot('1', 27, 22), dot('2', 4.6, 49.6), dot('3', 4.6, 67.4)];
+      const pic = pnl('photo', 0, 0, 600, 720, 'l', h('div', { class: 'photo', role: 'img', 'aria-label': 'A unified energy system on a cart: a touchscreen above two stacked energy modules, each with a row of ports', style: { backgroundImage: IMG('unified-system') } }), ...dots);
+      const hd = head('One system', 'red', [['The unified energy system']], 44, 656, 40, 568);
+      const kinds = at(h('div', { class: 'abs deprow kinds4' }, h('p', null, 'Four types of energy:'), ['Monopolar', 'Bipolar', 'Advanced bipolar', 'Ultrasonic'].map(t => h('span', { class: 'fchip' }, t))), 656, 142, 568);
+      const row = (n, lead, sub) => h('div', { class: 'flowstep unit' }, n ? h('span', { class: 'vdot static', 'aria-hidden': 'true' }, n) : h('span', { class: 'vdot static none', 'aria-hidden': 'true' }), h('div', null, h('b', null, lead), h('span', null, sub)));
+      const r1 = row('1', 'One touchscreen', 'to set up and control the energy'), r2 = row('2', 'Energy module', 'one bipolar port, two monopolar ports and one advanced energy port');
+      const r3 = row('3', 'A second energy module', 'lets two surgeons activate energy at the same time'), r4 = row(null, 'One power cord', 'for the whole system');
+      const list = at(h('div', { class: 'abs flowlist' }, r1, r2, r3, r4), 656, 240, 568);
+      const cr = fine(E.EDU + ' Image: Johnson & Johnson MedTech.', 656, 606, 568);
+      st.append(pic, hd, kinds, list, cr);
+      dots.forEach(d => d.classList.add('wait'));
+      const on = (d) => () => { d.classList.remove('wait'); d.classList.add('reveal'); };
+      ctx.timeline('gen-what', { pre: [[pic, 0.05]], 0: [hd, cr, [kinds, 2.6]], 1: [r1, on(dots[0])], 2: [r2, on(dots[1])], 3: [r3, on(dots[2])], 4: [r4] });
+    },
+    notes: { build: ['After the review: new screen, from slides 3 to 6 of the supplied reference deck.', 'Photo from the supplied product image folder (the view ending 01022), cropped. No brand or product name is visible in it. The numbered markers are added in the build.'], flags: ['"The unified energy system" is used without a product name. Please confirm this wording and the use of the photo.'] }
+  });
+
+  /* 5.43 how it helps the OR team */
+  const HELPS = [
+    ['Space', ['<b>Several energy types</b> in one system', '<b>Fewer generators and power cords</b> around the table']],
+    ['Set-up', ['<b>Step-by-step guidance</b> on the screen', '<b>Energy settings and foot switches</b> set on the touchscreen', '<b>Surgeon profiles</b> save settings by surgeon and procedure']],
+    ['During surgery', ['<b>Lights, sounds and guided steps</b> for troubleshooting', '<b>Alerts</b> for return electrode errors, ultrasonic blade errors, and metal in the jaws of an advanced bipolar device']]
+  ];
+  add({
+    id: 'unified-helps', sb: '5.43', grp: G.gen, menu: 'How it helps the OR team', vo: [['Narration', 'gen-how']],
+    build(ctx) {
+      const st = ctx.stage;
+      const hd = head('One answer to each challenge', 'red', [['How it helps the OR team']], 54, 56, 38, 1000);
+      const items = HELPS.map(([, list]) => list.map(ckrow));
+      const cols = HELPS.map(([name], i) => at(h('div', { class: 'abs helpcol' }, h('p', { class: 'colhd' }, h('span', { class: 'kn', 'aria-hidden': 'true' }, '0' + (i + 1)), name), items[i]), 56 + i * 396, 164, 376));
+      const close = at(h('p', { class: 'abs keyline strong' }, 'Follow the manufacturer’s instructions for the system in your hospital.'), 56, 584, 1168);
+      st.append(hd, ...cols, close);
+      ctx.timeline('gen-how', { 0: [hd], 1: [cols[0], items[0][0], [items[0][1], 2.6]], 2: [cols[1], items[1][0]], 3: [items[1][1], [items[1][2], 5.2]], 4: [cols[2], items[2][0]], 5: [items[2][1]], 6: [close] });
+    },
+    notes: { build: ['After the review: new screen, from slides 3, 6, 7 and 9 of the supplied reference deck. The three columns match the three challenges on the earlier screen.'], flags: ['Left out: the percentage claims (usability studies, with footnotes), the product-specific performance claims, and remote diagnostics (the deck says it is still under development).'] }
+  });
+
+  /* ====================== G. Post-test and close ====================== */
+
+  /* 5.44 post-test: 10 questions drawn from the 20-question bank, by group */
   const QUIZ = window.POV_QUIZ || { groups: [], questions: [], pass: 8 };
   function drawSet() {
     const out = [];
@@ -283,7 +360,7 @@
     return out;
   }
   add({
-    id: 'post-test', sb: '5.40', grp: G.end, menu: 'Post-test', vo: [['Narration', 'test']],
+    id: 'post-test', sb: '5.44', grp: G.end, menu: 'Post-test', vo: [['Narration', 'test']],
     build(ctx) {
       const st = ctx.stage;
       const total = QUIZ.groups.reduce((a, g) => a + g.draw, 0), need = QUIZ.pass;
@@ -295,7 +372,7 @@
       function intro(first) {
         view.innerHTML = '';
         const red = pnl('red', 0, 0, 520, 720, 'l', at(h('div', { class: 'abs' }, h('p', { class: 'eyebrow white' }, 'Check your understanding'), dh([['Post-test']], 84, 'white')), 56, 56, 420), at(h('div', { class: 'sec-n abs', 'aria-hidden': 'true' }, String(total)), 46, 380));
-        const rows = [krow('01', `${total} questions`, 'drawn from all sections of the module.'), krow('02', 'One answer per question', 'Choose the best answer for each one.'), krow('03', `${need} correct answers to pass`, `(${Math.round(need / total * 100)}%, to be confirmed).`)];
+        const rows = [krow('01', `${total} questions`, 'drawn from across the module.'), krow('02', 'One answer per question', 'Choose the best answer for each one.'), krow('03', `${need} correct answers to pass`, `That is ${Math.round(need / total * 100)}%.`)];
         const list = at(h('div', { class: 'abs' }, rows), 580, 96, 644);
         const go = h('button', { class: 'btn', type: 'button', html: 'Start the post-test' + ICON.arrow });
         go.addEventListener('click', start);
@@ -357,11 +434,17 @@
       // for reviewers and testing: window.POV_TEST.finish(8) answers the test with that many correct
       window.POV_TEST = { finish(k) { set = drawSet(); picks = set.map((q, i) => i < k ? q.ans : (q.ans + 1) % 4); n = set.length; results(); } };
     },
-    notes: { build: ['Ten questions are drawn at random by group (1, 2, 3, 2, 2), so every section is tested. A new attempt draws a new set.', 'The questions and options are the bank as supplied. There is no feedback per question; the result screen lists the topics to review.', 'Next unlocks when the result is shown, pass or not, so reviewers can move on. In the final module this follows the pass rule you choose.'], flags: ['Pass mark (80% suggested) and whether completion requires a pass.'] }
+    notes: { build: ['Ten questions are drawn at random by group (1, 2, 3, 2, 2), so the introduction and sections 1 to 4 are all tested. A new attempt draws a new set.', 'After the review: the pass mark is confirmed at 8 out of 10. The questions are the bank as supplied; where the storyboard table gives a shorter set of options, the build uses it (12 of the 20 questions).', 'There is no feedback per question; the result screen lists the topics to review.', 'Next unlocks when the result is shown, pass or not, so reviewers can move on. In the final module this follows the pass rule you choose.'], flags: ['The shorter options are our wording. The client\u2019s own shortened version replaces it when received.', 'Whether completing the module requires a pass.', 'No question covers the new section on the unified energy system yet.'] }
   });
 
-  /* 5.41 references */
+  /* 5.45 references */
   const REFS = [
+    'Borie F, Mathonnet M, Deleuze A, et al. Risk management for surgical energy-driven devices used in the operating room. Journal of Visceral Surgery. 2018;155(4):259-264. doi:10.1016/j.jviscsurg.2017.12.003',
+    'Hehl JM. Caring for patients with electronic implanted devices. AORN Journal. 2026;123(4):329-333. doi:10.1002/aorn.70064',
+    'AORN. Guideline summary: Surgical smoke safety. AORN Journal. 2017;105(5):498-500. doi:10.1016/j.aorn.2017.02.008',
+    'Ostapovych U, Vortman R. Implementing a surgical smoke evacuation policy and procedure: a quality improvement project. AORN Journal. 2022;115(2):139-146. doi:10.1002/aorn.13603',
+    'Ogg MJ. Surgical smoke inhalation: dangerous consequences for the surgical team. NIOSH Science Bulletin. Centers for Disease Control and Prevention; June 18, 2020.',
+    'Guideline quick view: Energy devices. AORN Journal. 2026;123(3):278-281. doi:10.1002/aorn.70055',
     'Association of periOperative Registered Nurses (AORN). Guidelines for Perioperative Practice. Current edition.',
     'Feldman LS, et al. (eds.). The SAGES Manual on the Fundamental Use of Surgical Energy (FUSE). Springer; 2012.',
     'Greenblatt SH. Harvey Cushing’s paradigmatic contribution to neurosurgery and the evolution of his thoughts about specialization. Bulletin of the History of Medicine. 2003;77(4):789-822.',
@@ -370,21 +453,20 @@
     'J&J MedTech. Science of Energy critical concepts video series, episodes 3 to 5.'
   ];
   add({
-    id: 'references', sb: '5.41', grp: G.end, menu: 'References',
+    id: 'references', sb: '5.45', grp: G.end, menu: 'References',
     build(ctx) {
       const st = ctx.stage;
       const red = pnl('red', 0, 0, 400, 720, 'l', at(h('div', { class: 'abs' }, h('p', { class: 'eyebrow white' }, 'Sources'), dh([['References']], 60, 'white')), 56, 56, 320));
-      const list = at(h('ol', { class: 'abs reflist', tabindex: '0', 'aria-label': 'References' }, REFS.map(r => h('li', null, r)),
-        h('li', { class: 'pending' }, 'References for the new text on complications and nursing practices: to be added when the list is received.')), 456, 40, 768, 640);
+      const list = at(h('ol', { class: 'abs reflist', tabindex: '0', 'aria-label': 'References' }, REFS.map(r => h('li', null, r))), 456, 40, 768, 600);
       st.append(red, list);
       ctx.timeline(null, { pre: [[red, 0.05], [list, 0.4]] });
     },
-    notes: { flags: ['The reference list for the new complications and nursing practice text (references 1 to 6 in the edited Word file).', 'AORN edition and chapter titles to confirm.'] }
+    notes: { build: ['After the review: the six references supplied for complications, implanted devices, surgical smoke and best nursing practices are added (the first six in the list).'], flags: ['AORN Guidelines for Perioperative Practice: edition and chapter titles to confirm.'] }
   });
 
-  /* 5.42 thank you */
+  /* 5.46 thank you */
   add({
-    id: 'thank-you', sb: '5.42', grp: G.end, menu: 'Thank you', vo: [['Narration', 'thanks']],
+    id: 'thank-you', sb: '5.46', grp: G.end, menu: 'Thank you', vo: [['Narration', 'thanks']],
     build(ctx) {
       const st = ctx.stage;
       const red = pnl('red', 0, 0, 760, 720, 'l');

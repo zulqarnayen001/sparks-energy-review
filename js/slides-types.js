@@ -1,10 +1,10 @@
-/* S.P.A.R.K.S. Module 5: section C, types of energy-based surgery (storyboard screens 5.12 to 5.26). */
+/* S.P.A.R.K.S. Module 5: section C, types of energy-based surgery (storyboard screens 5.12 to 5.27). */
 (function () {
   'use strict';
   const { h, ICON, G, reduced, IMG, at, pnl, photoPnl, dh, head, doneMark, svg, fine, krow, feedback, layer, videoLayer, EDU, add, divider, typeOpener, TYPES } = E;
 
   divider({
-    id: 'types-of-energy', sb: '5.12', grp: G.types, menu: 'Types of energy-based surgery', vo: 'sec-c', n: '02', eyebrow: 'Section 2 of 4',
+    id: 'types-of-energy', sb: '5.12', grp: G.types, menu: 'Types of energy-based surgery', vo: 'sec-c', n: '02', eyebrow: 'Section 2 of 5',
     lines: [['What are the different'], ['types of energy-based', 'in1'], ['surgery?']], size: 54, photo: 'or-close', pos: '50% 35%', ph: 370,
     items: ['Monopolar and bipolar electrosurgery', 'Advanced bipolar devices', 'Ultrasonic energy devices', 'How the four compare']
   });
@@ -114,10 +114,12 @@
     notes: { build: ['Device drawing and the optional ballooning demonstration come from the supplied Science of Energy deck.'] }
   });
 
-  /* 5.19 advanced bipolar devices */
+  /* 5.19 and 5.20 advanced bipolar */
+  typeOpener({ id: 'advanced-bipolar-intro', sb: '5.19', menu: 'Advanced bipolar energy devices', vo: 'abp-t', i: 2, size: 76, lines: [['Advanced bipolar'], ['energy devices', 'in1 r']], photo: 'instruments', pos: '50% 40%',
+    notes: { build: ['After the review: new section opener, in the same style as the monopolar, bipolar and ultrasonic openers.', 'Photo from the J&J brand photo library.'] } });
   const CMP = [['Vessels', 'Up to 2 mm', 'Up to 7 mm'], ['Compression', 'By hand', 'Built into the jaws'], ['Energy control', 'The surgeon, by eye', 'The generator senses impedance'], ['Cutting', 'Separate tool', 'Built-in blade'], ['End of cycle', 'Judged by eye', 'Often signalled by a tone']];
   add({
-    id: 'advanced-bipolar', sb: '5.19', grp: G.types, menu: 'Advanced bipolar devices', vo: [['Narration', 'abp']],
+    id: 'advanced-bipolar', sb: '5.20', grp: G.types, menu: 'Advanced bipolar devices', vo: [['Narration', 'abp']],
     build(ctx) {
       const st = ctx.stage;
       const hd = head('Bipolar current plus compression', 'red', [['Advanced bipolar devices']], 54, 56, 38, 1000);
@@ -137,9 +139,9 @@
   }
   const litUp = (els) => (i) => () => els.forEach((e, j) => e.classList.toggle('on', j === i));
 
-  /* 5.20 how an advanced bipolar seal forms */
+  /* 5.21 how an advanced bipolar seal forms */
   add({
-    id: 'abp-seal', sb: '5.20', grp: G.types, menu: 'How an advanced bipolar seal forms', vo: [['Narration', 'abpseal']],
+    id: 'abp-seal', sb: '5.21', grp: G.types, menu: 'How an advanced bipolar seal forms', vo: [['Narration', 'abpseal']],
     build(ctx) {
       const st = ctx.stage;
       const hd = head('Advanced bipolar', 'red', [['How a seal forms']], 54, 56, 38, 900);
@@ -154,8 +156,8 @@
     notes: { build: ['The five drawings are the ones in the supplied deck (slide 13), used as they are.'] }
   });
 
-  /* 5.21 and 5.22 ultrasonic */
-  typeOpener({ id: 'ultrasonic', sb: '5.21', menu: 'Ultrasonic energy devices', vo: 'us-t', i: 3, lines: [['Ultrasonic'], ['energy devices', 'in1 r']], photo: 'cover', pos: '30% center' });
+  /* 5.22 and 5.23 ultrasonic */
+  typeOpener({ id: 'ultrasonic', sb: '5.22', menu: 'Ultrasonic energy devices', vo: 'us-t', i: 3, lines: [['Ultrasonic'], ['energy devices', 'in1 r']], photo: 'cover', pos: '30% center' });
   const BLADE = `<rect x="20" y="52" width="150" height="26" rx="6" fill="#81766F"/><text x="24" y="40">Handpiece</text>
     <g class="ghost"><path d="M318 44 V86 M378 44 V86"/><path d="M318 96 H378" marker-start="url(#a1)" marker-end="url(#a2)"/></g>
     <defs><marker id="a1" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#000"/></marker><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#000"/></marker></defs>
@@ -163,7 +165,7 @@
     <text x="348" y="122" text-anchor="middle">Blade movement</text>`;
   const LEVELS = ['More coagulation: the blade moves least.', 'More coagulation: the blade moves less.', 'In between.', 'Faster cutting: the blade moves further.', 'Faster cutting: the blade moves furthest.'];
   add({
-    id: 'ultrasonic-works', sb: '5.22', grp: G.types, menu: 'How ultrasonic energy works', vo: [['Narration', 'us']],
+    id: 'ultrasonic-works', sb: '5.23', grp: G.types, menu: 'How ultrasonic energy works', vo: [['Narration', 'us']],
     build(ctx) {
       const st = ctx.stage;
       const hd = head('Electrical energy becomes mechanical vibration', 'red', [['How ultrasonic energy works']], 52, 56, 34, 1100);
@@ -187,9 +189,9 @@
     notes: { build: ['The supplied transducer animation, shown large and looped.', 'The power level control is added in the build: a higher level moves the blade further.'] }
   });
 
-  /* 5.23 how an ultrasonic seal forms */
+  /* 5.24 how an ultrasonic seal forms */
   add({
-    id: 'ultrasonic-seal', sb: '5.23', grp: G.types, menu: 'How an ultrasonic seal forms', vo: [['Narration', 'usseal']],
+    id: 'ultrasonic-seal', sb: '5.24', grp: G.types, menu: 'How an ultrasonic seal forms', vo: [['Narration', 'usseal']],
     build(ctx) {
       const st = ctx.stage;
       const hd = head('Ultrasonic', 'red', [['How a seal forms']], 54, 56, 38, 900);
@@ -202,33 +204,34 @@
       const lit = litUp(steps);
       ctx.timeline('usseal', { 0: [hd, cr, [same, 1.6]], 1: [steps[0], lit(0)], 2: [steps[1], lit(1)], 3: [steps[2], lit(2), [steps[3], 2.4], [lit(3), 2.4], [steps[4], 4.2], [lit(4), 4.2]], 4: [lit(-1)], 7: [tips] });
     },
-    notes: { build: ['The five drawings are the ones in the supplied deck (slide 20), used as they are.'], flags: ['The deck describes where ultrasonic heat starts in two ways (in the tissue, and in the blade). The narration avoids the point until Medical Affairs confirms one wording.'] }
+    notes: { build: ['The five drawings are the ones in the supplied deck (slide 20), used as they are.'] }
   });
 
-  /* 5.24 vessel sealing and limitations */
+  /* 5.25 vessel sealing */
   add({
-    id: 'ultrasonic-limits', sb: '5.24', grp: G.types, menu: 'Vessel sealing and limitations', vo: [['Narration', 'uslimits']],
+    id: 'ultrasonic-vessels', sb: '5.25', grp: G.types, menu: 'Vessel sealing', vo: [['Narration', 'usvessel']],
     build(ctx) {
       const st = ctx.stage;
-      const red = pnl('red', 0, 0, 620, 720, 'l');
+      const red = pnl('red', 0, 0, 660, 720, 'l');
       const size = (n, d, label) => h('div', { class: 'bigrow vs' }, h('div', { class: 'n' }, n, h('small', null, ' mm')), h('div', { class: 'l' }, label), h('span', { class: 'ves', 'aria-hidden': 'true', style: { width: d + 'px', height: d + 'px' } }));
       const a = size('5', 70, 'Standard devices: vessels up to 5 mm'), b = size('7', 98, 'Advanced models: up to and including 7 mm');
-      const left = at(h('div', { class: 'abs' }, h('p', { class: 'eyebrow white' }, 'Vessel sealing'), a, b, h('p', { class: 'fine white', style: { marginTop: '18px' } }, 'Circles show relative size, not actual size.')), 56, 64, 508);
-      const hd = head('Keep in mind', 'red', [['Limitations']], 54, 676, 56, 548);
-      const rows = [['The active blade stays hot after activation', 'It can injure nearby structures it touches.'], ['Activation without tissue in the jaws', 'This adds to the risk of thermal injury.'], ['Higher unit cost', 'than standard instruments.'], ['A learning curve', 'for jaw pressure, activation timing and tissue tension.']].map(([x, y], i) => krow('0' + (i + 1), x, y, 'slim'));
-      const list = at(h('div', { class: 'abs' }, rows), 676, 200, 548);
-      st.append(red, left, hd, list);
+      const hd = at(h('div', { class: 'abs' }, h('p', { class: 'eyebrow white' }, 'Ultrasonic devices'), dh([['Vessel sealing']], 62, 'white')), 56, 56, 548);
+      const rows = at(h('div', { class: 'abs' }, a, b, h('p', { class: 'fine white', style: { marginTop: '18px' } }, 'Circles show relative size, not actual size.')), 56, 218, 548);
+      const pic = photoPnl('assist', '22% 40%', 660, 0, 620, 720, 'r');
+      st.append(red, hd, rows, pic);
       [a, b].forEach(x => x.classList.add('wait'));
       const on = (x) => () => { x.classList.remove('wait'); x.classList.add('reveal'); };
-      ctx.timeline('uslimits', { pre: [[red, 0.05]], 0: [left, [on(a), 0.6], [on(b), 5.6]], 1: [hd], 2: [rows[0], [rows[1], 6.2]], 3: [rows[2], [rows[3], 4.2]] });
-    }
+      ctx.timeline('usvessel', { pre: [[red, 0.05], [pic, 0.3]], 0: [hd, rows, [on(a), 0.6], [on(b), 5.6]] });
+    },
+    notes: { build: ['After the review: the four limitations are removed. The screen keeps the vessel sealing capability only.', 'Photo from the J&J brand photo library.'] }
   });
 
-  /* 5.25 one instrument, many tasks */
+  /* 5.26 one instrument, many tasks */
   const CLIPS = [['us-grasping', 'Grasping'], ['us-dissection', 'Dissection'], ['us-plane', 'Tissue plane dissection'], ['us-backscoring', 'Back-scoring'], ['us-otomy', 'Otomy'], ['us-coagulating', 'Coagulating'], ['us-sealing', 'Vessel sealing'], ['us-cutting', 'Tissue cutting'], ['us-mesentery', 'Mesenteric transection']];
+  const DISCLAIMER = 'These videos include a demonstration of the use of a surgical device; they are not intended to be used as a surgical training guide. Before using any medical device, including those demonstrated or referenced in these videos, review all relevant package inserts, with particular attention to the indications, contraindications, warnings, and precautions, and steps for use of the device.';
   const BENEFITS = [['No electrical current through the patient', 'Avoids alternate-site burns and capacitive coupling, and reduces interference with pacemakers and ICDs.'], ['No return pad', 'Saves set-up time and avoids pad-site burns or skin irritation.'], ['Lower tissue temperature', 'Less heat spread to nerves, bowel and ureters.'], ['Less surgical smoke', 'A clearer laparoscopic view and a healthier OR environment.']];
   add({
-    id: 'ultrasonic-tasks', sb: '5.25', grp: G.types, menu: 'One instrument, many tasks', vo: [['Narration', 'ustasks']],
+    id: 'ultrasonic-tasks', sb: '5.26', grp: G.types, menu: 'One instrument, many tasks', vo: [['Narration', 'ustasks']],
     build(ctx) {
       const st = ctx.stage;
       const hd = head('Ultrasonic devices', 'red', [['One instrument, many tasks']], 52, 56, 34, 800);
@@ -240,20 +243,20 @@
         b.addEventListener('click', () => videoLayer(ctx, { src, title: label, eyebrow: 'Ultrasonic device · animation · no sound', note: EDU + ' Animation © Ethicon Endo-Surgery, Inc.' }, b, () => { seen.add(src); b.classList.add('seen'); }));
         return b;
       });
-      const info = h('div', { class: 'clip info' }, h('p', null, 'Select a clip to watch it.'), h('p', { class: 'fine' }, 'Nine short animations, each under 35 seconds.'));
-      const p0 = at(h('div', { class: 'abs gallery', role: 'tabpanel', id: 'up0', 'aria-labelledby': 'ut0' }, tiles, info), 56, 160, 1168);
+      const info = h('div', { class: 'clip info' }, h('p', null, 'Select a clip to watch it.'), h('p', { class: 'fine' }, 'Nine short animations, each under 25 seconds.'));
+      const p0 = at(h('div', { class: 'abs gallery', role: 'tabpanel', id: 'up0', 'aria-labelledby': 'ut0' }, tiles, info), 56, 148, 1168);
       const cards = BENEFITS.map(([a, b], i) => h('div', { class: 'bcard' }, h('span', { class: 'kn', 'aria-hidden': 'true' }, '0' + (i + 1)), h('b', null, a), h('p', null, b)));
       const p1 = at(h('div', { class: 'abs bgrid', role: 'tabpanel', id: 'up1', 'aria-labelledby': 'ut1', hidden: true }, cards), 56, 166, 1168);
-      const cr = fine(EDU + ' Animations © Ethicon Endo-Surgery, Inc.', 56, 530, 900);
+      const cr = at(h('p', { class: 'fine abs clipnote' }, h('b', null, EDU + ' '), DISCLAIMER + ' Animations © 2014 Ethicon Endo-Surgery, Inc. All rights reserved.'), 56, 546, 1168);
       const show = (i) => { tabs.forEach((t, j) => t.setAttribute('aria-selected', String(j === i))); p0.hidden = i !== 0; p1.hidden = i !== 1; cr.hidden = i !== 0; };
       tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
       st.append(hd, tabbar, p0, p1, cr);
       ctx.timeline('ustasks', { 0: [hd, [p0, 0.6], cr], 1: [tabbar], 2: [() => show(1)], 3: [cards[0]], 4: [cards[1]], 5: [cards[2]], 6: [cards[3]] });
     },
-    notes: { build: ['The nine supplied animations, unedited, each with its own disclaimer and copyright cards. They open in a viewer.', 'The screen switches to the benefits when the narrator reaches them; the learner can switch back to the clips.'], flags: ['The clips date from 2014. Newer or higher-resolution versions would look sharper.', 'Benefit wording softened in two places for Medical Affairs to confirm ("reduces interference", "lower tissue temperature").'] }
+    notes: { build: ['After the review: the nine supplied animations now end where the animation ends, and the disclaimer from their closing cards is shown once on this screen with the copyright line.', 'The screen switches to the benefits when the narrator reaches them; the learner can switch back to the clips.'], flags: ['The product and company names are printed on the instrument shaft in most of the animations. They cannot be removed cleanly from the footage.', 'The clips date from 2014. Newer or higher-resolution versions would look sharper.'] }
   });
 
-  /* 5.26 comparing the four energy types, then a matching check */
+  /* 5.27 comparing the four energy types, then a matching check */
   const FOUR = [
     ['Monopolar', 'Current passes through the patient to a return pad', 'Yes', 'Cuts and coagulates', 'Pad contact, stray current, fire risk'],
     ['Traditional bipolar', 'Current only between the two tips', 'No', 'Spot coagulation; small vessels up to 2 mm', 'Heat spreads as tissue dries'],
@@ -263,7 +266,7 @@
   const MATCH = [['Current passes through the patient to a return pad.', 0], ['Fine forceps for spot coagulation; the surgeon decides when to stop.', 1], ['Current flows between the jaws, and the generator stops the energy when the seal is complete.', 2], ['The blade vibrates; no current reaches the patient.', 3]];
   const SHORT = ['Monopolar', 'Bipolar', 'Adv. bipolar', 'Ultrasonic'];
   add({
-    id: 'compare', sb: '5.26', grp: G.types, menu: 'Comparing the four energy types', vo: [['Narration', 'compare']],
+    id: 'compare', sb: '5.27', grp: G.types, menu: 'Comparing the four energy types', vo: [['Narration', 'compare']],
     build(ctx) {
       const st = ctx.stage;
       const hd = head('Side by side', 'red', [['Comparing the four energy types']], 50, 56, 34, 1100);

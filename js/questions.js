@@ -1,4 +1,4 @@
-/* post-test bank (the client's 20 questions, unchanged), written by tools/make_data.py */
+/* post-test bank (the client's 20 questions; shorter options where the storyboard gives them), written by tools/make_data.py */
 window.POV_QUIZ = {
  "groups": [
   {
@@ -29,13 +29,14 @@ window.POV_QUIZ = {
    "q": "Which of Dr. Halsted's principles of tissue management does this course align with most closely?",
    "opts": [
     "The 1st and 2nd principles",
-    "The 2nd and 3rd principles (judicious dissection and careful hemostasis)",
+    "The 2nd and 3rd principles",
     "The 4th and 5th principles",
     "The 6th and 7th principles"
    ],
    "ans": 1,
    "sb": "5.2",
-   "g": 0
+   "g": 0,
+   "short": true
   },
   {
    "n": 2,
@@ -48,7 +49,8 @@ window.POV_QUIZ = {
    ],
    "ans": 2,
    "sb": "5.4",
-   "g": 0
+   "g": 0,
+   "short": false
   },
   {
    "n": 3,
@@ -61,7 +63,8 @@ window.POV_QUIZ = {
    ],
    "ans": 3,
    "sb": "5.5",
-   "g": 0
+   "g": 0,
+   "short": false
   },
   {
    "n": 4,
@@ -74,7 +77,8 @@ window.POV_QUIZ = {
    ],
    "ans": 0,
    "sb": "5.7",
-   "g": 1
+   "g": 1,
+   "short": false
   },
   {
    "n": 5,
@@ -87,7 +91,8 @@ window.POV_QUIZ = {
    ],
    "ans": 2,
    "sb": "5.10",
-   "g": 1
+   "g": 1,
+   "short": false
   },
   {
    "n": 6,
@@ -100,7 +105,8 @@ window.POV_QUIZ = {
    ],
    "ans": 0,
    "sb": "5.10",
-   "g": 1
+   "g": 1,
+   "short": false
   },
   {
    "n": 7,
@@ -113,7 +119,8 @@ window.POV_QUIZ = {
    ],
    "ans": 1,
    "sb": "5.15",
-   "g": 1
+   "g": 1,
+   "short": false
   },
   {
    "n": 8,
@@ -126,72 +133,78 @@ window.POV_QUIZ = {
    ],
    "ans": 0,
    "sb": "5.9",
-   "g": 1
+   "g": 1,
+   "short": false
   },
   {
    "n": 9,
    "q": "Which statement about bipolar electrosurgery is correct?",
    "opts": [
-    "It requires an indifferent electrode placed on the patient",
-    "The tissue effect occurs between two paired electrodes on one instrument, so no indifferent electrode is needed",
-    "It uses lower current concentration and higher voltage than monopolar",
+    "It needs a return electrode placed on the patient",
+    "Current flows only through the tissue between the two tips",
+    "It uses lower current and higher voltage than monopolar",
     "Current returns to the generator through the ground"
    ],
    "ans": 1,
    "sb": "5.17",
-   "g": 2
+   "g": 2,
+   "short": true
   },
   {
    "n": 10,
    "q": "How do advanced bipolar devices differ from traditional bipolar devices?",
    "opts": [
-    "They seal vessels only up to 3 mm and cannot sense impedance",
-    "They rely on a piezoelectric crystal to vibrate the blade",
-    "They use no mechanical pressure on the tissue",
-    "They combine bipolar current with tissue compression to seal vessels up to 7 mm, and the generator adjusts or stops energy as impedance rises"
+    "They seal vessels only up to 2 mm and need a separate cutting tool",
+    "They vibrate the blade using a piezoelectric crystal",
+    "They pass current through the patient to a return pad",
+    "They add compression and sense impedance to seal vessels up to 7 mm"
    ],
    "ans": 3,
-   "sb": "5.19",
-   "g": 2
+   "sb": "5.20",
+   "g": 2,
+   "short": true
   },
   {
    "n": 11,
    "q": "What is the vessel-sealing capability of ultrasonic energy devices?",
    "opts": [
-    "Standard devices seal vessels up to 5 mm in diameter; advanced models are indicated for vessels up to and including 7 mm",
-    "Standard devices seal vessels up to 3 mm; advanced models seal vessels up to 5 mm",
-    "They can only seal vessels larger than 5 mm in diameter",
-    "Standard and advanced models both seal vessels up to 10 mm"
+    "Standard devices up to 5 mm; advanced models up to and including 7 mm",
+    "Standard devices up to 3 mm; advanced models up to 5 mm",
+    "Only vessels larger than 5 mm in diameter",
+    "Standard and advanced models both up to 10 mm"
    ],
    "ans": 0,
-   "sb": "5.24",
-   "g": 2
+   "sb": "5.25",
+   "g": 2,
+   "short": true
   },
   {
    "n": 12,
    "q": "How do ultrasonic energy devices separate and coagulate tissue?",
    "opts": [
-    "A piezoelectric crystal vibrates the active blade about 55,500 times per second, rupturing hydrogen bonds and denaturing proteins at a lower temperature than traditional electrosurgery",
-    "High-frequency current passes through the patient to a return electrode",
+    "A vibrating blade creates frictional heat that denatures protein",
+    "Current passes through the patient to a return electrode",
     "The blade is heated until red-hot to burn through tissue",
     "A laser beam vaporizes the tissue at the tip"
    ],
    "ans": 0,
-   "sb": "5.22",
-   "g": 2
+   "sb": "5.23",
+   "g": 2,
+   "short": true
   },
   {
    "n": 13,
    "q": "Why can traditional monopolar and bipolar devices put delicate adjacent structures, such as the bowel or ureters, at risk?",
    "opts": [
-    "They operate at low temperatures that affect only the tissue at the exact point of contact",
-    "They cause current to return through the dispersive pad at a lower concentration",
-    "They generate high temperatures that can cause wide lateral thermal spread, risking delayed perforation of adjacent structures",
+    "They work at low temperatures that affect only the point of contact",
+    "They return current through the pad at a lower concentration",
+    "They generate high temperatures, and the heat can spread sideways",
     "They create electromagnetic interference that damages nearby organs"
    ],
    "ans": 2,
    "sb": "5.29",
-   "g": 3
+   "g": 3,
+   "short": true
   },
   {
    "n": 14,
@@ -204,85 +217,92 @@ window.POV_QUIZ = {
    ],
    "ans": 0,
    "sb": "5.30",
-   "g": 3
+   "g": 3,
+   "short": false
   },
   {
    "n": 15,
    "q": "Which precautions help reduce the risk of an operating room fire when an active electrode is used?",
    "opts": [
-    "Increase the oxygen concentration around the surgical site",
-    "Apply flammable prep solutions and drape immediately while they are still wet",
-    "Rest the active electrode on the surgical drapes when it is not in use",
-    "Control oxygen levels, allow flammable prep solutions to dry completely, and place the active electrode in a safety holster when not in use"
+    "Raise oxygen levels, drape early and rest the electrode on the drapes",
+    "Let prep dry, raise oxygen levels and rest the electrode on the drapes",
+    "Control oxygen, drape while prep is wet and holster the electrode",
+    "Control oxygen, let prep dry and holster the electrode"
    ],
    "ans": 3,
    "sb": "5.32",
-   "g": 3
+   "g": 3,
+   "short": true
   },
   {
    "n": 16,
    "q": "What are the risks of surgical smoke produced by electrosurgery, and how are they managed?",
    "opts": [
-    "Smoke is harmless and does not require evacuation",
-    "Smoke obscures the visual field and exposes perioperative nurses to biohazardous particulates; effective local smoke evacuation and filtration protect both visibility and staff health",
-    "Smoke affects only the patient's skin and is managed by lowering the room temperature",
-    "Smoke only affects visibility during open surgery and is managed by increasing power settings"
+    "It is harmless to staff, so evacuation is optional",
+    "It blocks the view and harms staff, so local evacuation is used",
+    "It affects only the patient's skin, so the room is cooled",
+    "It matters only in open surgery, so power settings are raised"
    ],
    "ans": 1,
    "sb": "5.33",
-   "g": 3
+   "g": 3,
+   "short": true
   },
   {
    "n": 17,
    "q": "Which measures help prevent electromagnetic interference with implanted electronic devices such as pacemakers, ICDs, or neurostimulators?",
    "opts": [
     "Raise the power setting to finish the case faster",
-    "Place the dispersive pad directly over the implanted device",
-    "Skip the preoperative assessment if the patient has no symptoms",
-    "Preoperative device evaluation, careful grounding, and keeping current paths away from the implanted hardware"
+    "Place the return pad directly over the implanted device",
+    "Skip the preoperative check if the patient has no symptoms",
+    "Check the device before surgery and keep current paths away from it"
    ],
    "ans": 3,
    "sb": "5.31",
-   "g": 3
+   "g": 3,
+   "short": true
   },
   {
    "n": 18,
    "q": "Which set of actions is recommended in the preoperative phase, before the patient enters the room?",
    "opts": [
-    "Use any handpiece with the generator, and run the automated self-test only if a problem appears",
-    "Confirm the generator software matches the handpiece/shears model, run the automated self-test, inspect the cable, transducer and tip for damage",
-    "Inspect the instrument only after it has been passed onto the sterile field, and apply the dispersive pad over any convenient area",
-    "Skip the instrument inspection if the device was used in the previous case"
+    "Use any compatible-looking handpiece, and run the self-test only if an alarm sounds",
+    "Confirm the software matches the handpiece, run the self-test and inspect the device",
+    "Run the self-test after draping, and inspect the device on the sterile field",
+    "Skip the self-test and inspection if the device worked in the previous case"
    ],
    "ans": 1,
    "sb": "5.36",
-   "g": 4
+   "g": 4,
+   "short": true
   },
   {
    "n": 19,
    "q": "Which intraoperative practice is recommended for the perioperative nurse?",
    "opts": [
-    "Rest the inactive energy device on the patient's drapes so it is easy to reach",
-    "Remind the team to touch vital structures with the blade immediately after activation to check hemostasis",
+    "Rest idle devices on the patient's drapes so they are easy to reach",
+    "Touch vital structures with the blade right after activation to check hemostasis",
     "Turn off smoke evacuation while the blade cools to reduce noise",
-    "Keep smoke/plume evacuation close to the surgical site during activation, place idle devices in an insulated safety holster, and alert the surgeon when metal clips, staples or trocars are near the active jaws"
+    "Keep smoke evacuation close, holster idle devices and warn about nearby metal"
    ],
    "ans": 3,
    "sb": "5.37",
-   "g": 4
+   "g": 4,
+   "short": true
   },
   {
    "n": 20,
    "q": "Which actions are recommended in the postoperative phase?",
    "opts": [
-    "Check the device tip only if the surgeon reports a problem, and record only the procedure name",
-    "Inspect the skin only if the patient complains, and discard the device without checking it",
-    "Before closing, verify the jaws and blade are intact; assess skin integrity when drapes are removed; document all generators, serial numbers and settings used",
-    "Remove the dispersive pad before checking the skin, and document only the surgeon's name"
+    "Check the tip only if the surgeon reports a problem",
+    "Inspect the skin only if the patient complains",
+    "Check the tip is intact, assess the skin and document settings",
+    "Remove the pad, then document only the surgeon's name"
    ],
    "ans": 2,
    "sb": "5.38",
-   "g": 4
+   "g": 4,
+   "short": true
   }
  ]
 };
