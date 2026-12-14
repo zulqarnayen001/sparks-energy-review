@@ -133,14 +133,15 @@
     id: 'smoke', sb: '5.33', grp: G.comp, menu: 'Surgical smoke', vo: [['Narration', 'smoke']],
     build(ctx) {
       const st = ctx.stage;
-      const pic = photoPnl('team', '50% 35%', 700, 0, 580, 720, 'r');
+      const pic = photoPnl('smoke-team', '50% 40%', 700, 0, 580, 720, 'r');
       const hd = head('Complication 5 of 5', 'red', [['Surgical'], ['smoke', 'in1 r']], 62, 56, 44, 580);
       const r1 = krow('01', 'It blocks the laparoscopic view', null, 'slim'), r2 = krow('02', 'It exposes the team to harmful particles', null, 'slim');
       const list = at(h('div', { class: 'abs' }, r1, r2), 56, 250, 580);
       const act = pnl('red', 0, 470, 640, 170, 'l', at(h('div', { class: 'abs' }, h('p', { class: 'eyebrow white' }, 'What to do'), h('p', { style: { font: '400 34px/1.15 "Johnson Display", Georgia, serif' } }, 'Use local smoke evacuation and filtration.')), 56, 30, 540));
       st.append(pic, hd, list, act);
       ctx.timeline('smoke', { pre: [[pic, 0.05]], 0: [hd], 1: [r1], 2: [r2], 3: [act] });
-    }
+    },
+    notes: { build: ['After the second review: new photo of a masked surgical team during a laparoscopic case, in place of the photo with the older handpiece. No device is shown.'] }
   });
 
   /* ====================== E. Best nursing practices ====================== */
@@ -350,14 +351,17 @@
 
   /* 5.44 post-test: 10 questions drawn from the 20-question bank, by group */
   const QUIZ = window.POV_QUIZ || { groups: [], questions: [], pass: 8 };
+  const shuffle = (a) => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+  // after the second review: the questions come in a random order, and so do the answer options
+  // (except where the options follow a natural order, marked "fixed": the principle numbers and the percentages)
   function drawSet() {
     const out = [];
-    QUIZ.groups.forEach((g, gi) => {
-      const pool = QUIZ.questions.filter(q => q.g === gi);
-      for (let k = pool.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [pool[k], pool[j]] = [pool[j], pool[k]]; }
-      out.push(...pool.slice(0, g.draw).sort((a, b) => a.n - b.n));
+    QUIZ.groups.forEach((g, gi) => { out.push(...shuffle(QUIZ.questions.filter(q => q.g === gi)).slice(0, g.draw)); });
+    return shuffle(out).map(q => {
+      if (q.fixed) return q;
+      const order = shuffle(q.opts.map((_, i) => i));
+      return Object.assign({}, q, { opts: order.map(i => q.opts[i]), ans: order.indexOf(q.ans) });
     });
-    return out;
   }
   add({
     id: 'post-test', sb: '5.44', grp: G.end, menu: 'Post-test', vo: [['Narration', 'test']],
@@ -421,20 +425,21 @@
           next.addEventListener('click', () => ctx.go(ctx.slide.idx + 1));
           body = h('div', { role: 'status' }, h('div', { class: 'resline' }, doneMark(), h('p', { class: 'restitle' }, 'Well done')), h('p', { class: 'lead' }, `You passed the post-test with ${score} out of ${set.length}. You have completed this module.`), h('div', { class: 'resbtns' }, next, again));
         } else {
-          const missed = [...new Set(set.filter((q, i) => picks[i] !== q.ans).map(q => q.sb))];
+          const missed = [...new Set(set.filter((q, i) => picks[i] !== q.ans).map(q => q.sb))].sort((a, b) => S.findIndex(x => x.sb === a) - S.findIndex(x => x.sb === b));
           const links = missed.map(sb => { const s = S.find(x => x.sb === sb); const b = h('button', { class: 'revlink', type: 'button' }, h('span', null, s ? s.menu : sb), h('span', { class: 'go', html: 'Review' + ICON.arrow })); b.addEventListener('click', () => s && ctx.go(s.id)); return b; });
           body = h('div', { role: 'status' }, h('p', { class: 'restitle' }, 'Not yet'), h('p', { class: 'lead' }, `You scored ${score} out of ${set.length}. You need ${Math.round(need / set.length * 100)}% to pass. Review the topics below, then try again with a new set of questions.`), h('div', { class: 'revlist' }, links), h('div', { class: 'resbtns' }, again));
         }
         view.append(red, at(h('div', { class: 'abs resbody' }, body), 580, 64, 644));
         view.classList.remove('reveal'); void view.offsetWidth; view.classList.add('reveal');
-        ctx.unlock();
+        // completion requires a pass (confirmed by the client): Next opens only after a passing score
+        if (pass) ctx.unlock(); else ctx.lock('Pass the post-test to finish the module. Try again with new questions.');
         setTimeout(() => { const f = view.querySelector('.resbtns button'); f && f.focus({ preventScroll: true }); }, 60);
       }
       intro(true);
       // for reviewers and testing: window.POV_TEST.finish(8) answers the test with that many correct
       window.POV_TEST = { finish(k) { set = drawSet(); picks = set.map((q, i) => i < k ? q.ans : (q.ans + 1) % 4); n = set.length; results(); } };
     },
-    notes: { build: ['Ten questions are drawn at random by group (1, 2, 3, 2, 2), so the introduction and sections 1 to 4 are all tested. A new attempt draws a new set.', 'After the review: the pass mark is confirmed at 8 out of 10. The questions are the bank as supplied; where the storyboard table gives a shorter set of options, the build uses it (12 of the 20 questions).', 'There is no feedback per question; the result screen lists the topics to review.', 'Next unlocks when the result is shown, pass or not, so reviewers can move on. In the final module this follows the pass rule you choose.'], flags: ['The shorter options are our wording. The client\u2019s own shortened version replaces it when received.', 'Whether completing the module requires a pass.', 'No question covers the new section on the unified energy system yet.'] }
+    notes: { build: ['Ten questions are drawn at random by group (1, 2, 3, 2, 2), so the introduction and sections 1 to 4 are all tested. A new attempt draws a new set.', 'After the second review: the ten questions come in a random order, and the answer options are shuffled too (questions 1 and 3 keep their natural order: principle numbers and percentages).', 'After the second review: shorter options are used for 17 of the 20 questions (your shortened correct answers for questions 2, 4, 6, 7 and 14; the rest as agreed). Questions 3, 5 and 8 keep their original options, which are already even in length.', 'Completion requires a pass (8 out of 10), as you confirmed. After a score below 8, Next stays locked and the learner tries again with a new set. Reviewers can still use the menu to move on.', 'There is no feedback per question; the result screen lists the topics to review.'], flags: ['No question covers the new section on the unified energy system yet.'] }
   });
 
   /* 5.45 references */
@@ -445,11 +450,19 @@
     'Ostapovych U, Vortman R. Implementing a surgical smoke evacuation policy and procedure: a quality improvement project. AORN Journal. 2022;115(2):139-146. doi:10.1002/aorn.13603',
     'Ogg MJ. Surgical smoke inhalation: dangerous consequences for the surgical team. NIOSH Science Bulletin. Centers for Disease Control and Prevention; June 18, 2020.',
     'Guideline quick view: Energy devices. AORN Journal. 2026;123(3):278-281. doi:10.1002/aorn.70055',
-    'Association of periOperative Registered Nurses (AORN). Guidelines for Perioperative Practice. Current edition.',
-    'Feldman LS, et al. (eds.). The SAGES Manual on the Fundamental Use of Surgical Energy (FUSE). Springer; 2012.',
-    'Greenblatt SH. Harvey Cushing’s paradigmatic contribution to neurosurgery and the evolution of his thoughts about specialization. Bulletin of the History of Medicine. 2003;77(4):789-822.',
-    'Chekan E, et al. Consistency and sealing of advanced bipolar tissue sealers. 2010.',
+    'Raus PPM, Verhaert PDEM. Radiofrequency surgery: 3500 years old and still young. Orbit. 2018;37(3):159-164. doi:10.1080/01676830.2017.1383469',
+    'Massarweh NN, Cosgriff N, Slakey DP. Electrosurgery: history, principles, and current and future uses. Journal of the American College of Surgeons. 2006;202(3):520-530. doi:10.1016/j.jamcollsurg.2005.11.017',
+    'Hickner A. Electrosurgical in the operating room. John Hay Whitney Medical Library Blog, Yale University; 2014. Retrieved December 11, 2020, from https://library.medicine.yale.edu/blog/electrosurgical-operating-room',
+    'Greenblatt SH. Harvey Cushing’s paradigmatic contribution to neurosurgery and the evolution of his thoughts about specialization. Bulletin of the History of Medicine. 2003;77(4):789-822. doi:10.1353/bhm.2003.0168',
+    'Megadyne. Principles of Electrosurgery. Draper, Utah; 2010.',
+    'Feldman LS, et al. (eds.). The SAGES Manual on the Fundamental Use of Surgical Energy (FUSE). Springer Science+Business Media; 2012. doi:10.1007/978-1-4614-2074-3_2',
+    'Chekan E, et al. Consistency and sealing of advanced bipolar tissue sealers. 2010. Retrieved April 11, 2018, from https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4408972/',
+    'Deshpade S, et al. (eds.). Comprehensive Laparoscopy Surgery. 2nd edition, chapter 4. Retrieved April 11, 2018, from http://www.iages.in/iagesbooks.html',
+    'Brunt LM. Fundamentals of electrosurgery part II: thermal injury mechanisms and prevention.',
     'ECRI. Surgical fire prevention guide. Health Devices. 2009;38(10):313-332.',
+    'Yardley I, Donaldson L. Surgical fires, a clear and present danger. The Surgeon. 2010;8:87-92.',
+    'Spruce L, Braswell M. Implementing AORN recommended practices for electrosurgery. AORN Journal. 2012;95(3).',
+    'Association of periOperative Registered Nurses (AORN). Guidelines for Perioperative Practice. Current edition.',
     'J&J MedTech. Science of Energy critical concepts video series, episodes 3 to 5.'
   ];
   add({
@@ -458,10 +471,11 @@
       const st = ctx.stage;
       const red = pnl('red', 0, 0, 400, 720, 'l', at(h('div', { class: 'abs' }, h('p', { class: 'eyebrow white' }, 'Sources'), dh([['References']], 60, 'white')), 56, 56, 320));
       const list = at(h('ol', { class: 'abs reflist', tabindex: '0', 'aria-label': 'References' }, REFS.map(r => h('li', null, r))), 456, 40, 768, 600);
-      st.append(red, list);
-      ctx.timeline(null, { pre: [[red, 0.05], [list, 0.4]] });
+      const cue = fine(`${REFS.length} references. Scroll the list to see them all.`, 56, 620, 300, 'white');
+      st.append(red, list, cue);
+      ctx.timeline(null, { pre: [[red, 0.05], [list, 0.4], [cue, 0.6]] });
     },
-    notes: { build: ['After the review: the six references supplied for complications, implanted devices, surgical smoke and best nursing practices are added (the first six in the list).'], flags: ['AORN Guidelines for Perioperative Practice: edition and chapter titles to confirm.'] }
+    notes: { build: ['After the first review: the six references supplied for complications, implanted devices, surgical smoke and best nursing practices are first in the list.', 'After the second review: the source of the Bovie image (Raus and Verhaert, 2018) is 7th. All 11 references of the current module follow, in their original order (8 to 18), so none of them is removed. Then the AORN guidelines and the Science of Energy series.'], flags: ['AORN Guidelines for Perioperative Practice: edition and chapter titles to confirm.', 'References kept from the current module are as the module gives them; two have details to check: the editor’s name “Deshpade” (probably Deshpande), and Brunt (no journal or year given).'] }
   });
 
   /* 5.46 thank you */

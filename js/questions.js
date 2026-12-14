@@ -1,4 +1,4 @@
-/* post-test bank (the client's 20 questions; shorter options where the storyboard gives them), written by tools/make_data.py */
+/* post-test bank (the client's 20 questions; shorter options where the storyboard gives them; fixed = options keep their order), written by tools/make_data.py */
 window.POV_QUIZ = {
  "groups": [
   {
@@ -36,21 +36,23 @@ window.POV_QUIZ = {
    "ans": 1,
    "sb": "5.2",
    "g": 0,
-   "short": true
+   "short": true,
+   "fixed": true
   },
   {
    "n": 2,
    "q": "Who performed the first surgery using electrosurgery on October 1, 1926, and whose device did he use?",
    "opts": [
-    "Dr. William Halsted, using a device invented by Dr. Cushing",
-    "William T. Bovie, using a device invented by Dr. Cushing",
-    "Dr. Harvey Cushing, using the electrosurgical unit invented by William T. Bovie",
-    "Dr. Harvey Cushing, using an ultrasonic device invented by Dr. Halsted"
+    "Dr. William Halsted, using Dr. Cushing's device",
+    "William T. Bovie, using Dr. Cushing's device",
+    "Dr. Harvey Cushing, using Bovie's unit",
+    "Dr. Harvey Cushing, using Dr. Halsted's ultrasonic device"
    ],
    "ans": 2,
    "sb": "5.4",
    "g": 0,
-   "short": false
+   "short": true,
+   "fixed": false
   },
   {
    "n": 3,
@@ -64,13 +66,14 @@ window.POV_QUIZ = {
    "ans": 3,
    "sb": "5.5",
    "g": 0,
-   "short": false
+   "short": false,
+   "fixed": true
   },
   {
    "n": 4,
    "q": "Which three interacting properties of electricity affect the rise in tissue temperature?",
    "opts": [
-    "Current, voltage, and resistance (impedance)",
+    "Current, voltage, and resistance",
     "Current, frequency, and wattage",
     "Power, waveform, and frequency",
     "Voltage, wavelength, and conductivity"
@@ -78,7 +81,8 @@ window.POV_QUIZ = {
    "ans": 0,
    "sb": "5.7",
    "g": 1,
-   "short": false
+   "short": true,
+   "fixed": false
   },
   {
    "n": 5,
@@ -92,13 +96,14 @@ window.POV_QUIZ = {
    "ans": 2,
    "sb": "5.10",
    "g": 1,
-   "short": false
+   "short": false,
+   "fixed": false
   },
   {
    "n": 6,
    "q": "What is the purpose of \"blend\" modes on an electrosurgical unit?",
    "opts": [
-    "They combine cutting and coagulation currents in varying proportions",
+    "They blend cutting and coagulation currents",
     "They remove the need for a return electrode",
     "They convert electrical energy to ultrasonic energy",
     "They lower the generator frequency to 60 Hz"
@@ -106,21 +111,23 @@ window.POV_QUIZ = {
    "ans": 0,
    "sb": "5.10",
    "g": 1,
-   "short": false
+   "short": true,
+   "fixed": false
   },
   {
    "n": 7,
    "q": "In monopolar electrosurgery, how does current return to the generator?",
    "opts": [
     "Through the opposing tine of the same instrument",
-    "Through the patient to an indifferent (dispersive) electrode",
+    "Through the patient to a dispersive electrode",
     "Through a second active electrode in the pencil",
     "Through the foot pedal cable"
    ],
    "ans": 1,
    "sb": "5.15",
    "g": 1,
-   "short": false
+   "short": true,
+   "fixed": false
   },
   {
    "n": 8,
@@ -134,7 +141,8 @@ window.POV_QUIZ = {
    "ans": 0,
    "sb": "5.9",
    "g": 1,
-   "short": false
+   "short": false,
+   "fixed": false
   },
   {
    "n": 9,
@@ -148,7 +156,8 @@ window.POV_QUIZ = {
    "ans": 1,
    "sb": "5.17",
    "g": 2,
-   "short": true
+   "short": true,
+   "fixed": false
   },
   {
    "n": 10,
@@ -162,7 +171,8 @@ window.POV_QUIZ = {
    "ans": 3,
    "sb": "5.20",
    "g": 2,
-   "short": true
+   "short": true,
+   "fixed": false
   },
   {
    "n": 11,
@@ -176,7 +186,8 @@ window.POV_QUIZ = {
    "ans": 0,
    "sb": "5.25",
    "g": 2,
-   "short": true
+   "short": true,
+   "fixed": false
   },
   {
    "n": 12,
@@ -190,7 +201,8 @@ window.POV_QUIZ = {
    "ans": 0,
    "sb": "5.23",
    "g": 2,
-   "short": true
+   "short": true,
+   "fixed": false
   },
   {
    "n": 13,
@@ -204,13 +216,14 @@ window.POV_QUIZ = {
    "ans": 2,
    "sb": "5.29",
    "g": 3,
-   "short": true
+   "short": true,
+   "fixed": false
   },
   {
    "n": 14,
    "q": "Which measures help prevent stray current injuries and alternate-site burns?",
    "opts": [
-    "Insulation checks, proper dispersive return pad placement, and active electrode monitoring",
+    "Insulation checks and active electrode monitoring",
     "Using the highest power setting to shorten activation time",
     "Removing the dispersive return pad to reduce current paths",
     "Inspecting the skin only after the procedure is finished"
@@ -218,7 +231,8 @@ window.POV_QUIZ = {
    "ans": 0,
    "sb": "5.30",
    "g": 3,
-   "short": false
+   "short": true,
+   "fixed": false
   },
   {
    "n": 15,
@@ -232,7 +246,8 @@ window.POV_QUIZ = {
    "ans": 3,
    "sb": "5.32",
    "g": 3,
-   "short": true
+   "short": true,
+   "fixed": false
   },
   {
    "n": 16,
@@ -246,7 +261,8 @@ window.POV_QUIZ = {
    "ans": 1,
    "sb": "5.33",
    "g": 3,
-   "short": true
+   "short": true,
+   "fixed": false
   },
   {
    "n": 17,
@@ -260,7 +276,8 @@ window.POV_QUIZ = {
    "ans": 3,
    "sb": "5.31",
    "g": 3,
-   "short": true
+   "short": true,
+   "fixed": false
   },
   {
    "n": 18,
@@ -274,7 +291,8 @@ window.POV_QUIZ = {
    "ans": 1,
    "sb": "5.36",
    "g": 4,
-   "short": true
+   "short": true,
+   "fixed": false
   },
   {
    "n": 19,
@@ -288,7 +306,8 @@ window.POV_QUIZ = {
    "ans": 3,
    "sb": "5.37",
    "g": 4,
-   "short": true
+   "short": true,
+   "fixed": false
   },
   {
    "n": 20,
@@ -302,7 +321,8 @@ window.POV_QUIZ = {
    "ans": 2,
    "sb": "5.38",
    "g": 4,
-   "short": true
+   "short": true,
+   "fixed": false
   }
  ]
 };

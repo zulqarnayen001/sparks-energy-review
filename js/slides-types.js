@@ -115,8 +115,8 @@
   });
 
   /* 5.19 and 5.20 advanced bipolar */
-  typeOpener({ id: 'advanced-bipolar-intro', sb: '5.19', menu: 'Advanced bipolar energy devices', vo: 'abp-t', i: 2, size: 76, lines: [['Advanced bipolar'], ['energy devices', 'in1 r']], photo: 'instruments', pos: '50% 40%',
-    notes: { build: ['After the review: new section opener, in the same style as the monopolar, bipolar and ultrasonic openers.', 'Photo from the J&J brand photo library.'] } });
+  typeOpener({ id: 'advanced-bipolar-intro', sb: '5.19', menu: 'Advanced bipolar energy devices', vo: 'abp-t', i: 2, size: 76, lines: [['Advanced bipolar'], ['energy devices', 'in1 r']], photo: 'abp-team', pos: '50% 50%',
+    notes: { build: ['After the first review: new section opener, in the same style as the monopolar, bipolar and ultrasonic openers.', 'After the second review: the instrument tray photo is replaced by a photo of a surgeon and team during surgery, as you asked. The patient is fully draped and no device is shown.'] } });
   const CMP = [['Vessels', 'Up to 2 mm', 'Up to 7 mm'], ['Compression', 'By hand', 'Built into the jaws'], ['Energy control', 'The surgeon, by eye', 'The generator senses impedance'], ['Cutting', 'Separate tool', 'Built-in blade'], ['End of cycle', 'Judged by eye', 'Often signalled by a tone']];
   add({
     id: 'advanced-bipolar', sb: '5.20', grp: G.types, menu: 'Advanced bipolar devices', vo: [['Narration', 'abp']],

@@ -223,11 +223,12 @@
       const red = pnl('red', 860, 0, 420, 720, 'r');
       const q = at(h('div', { class: 'abs bigq', 'aria-hidden': 'true' }, '?'), 968, 150);
       const date = at(h('div', { class: 'abs datebox', role: 'status' }, h('p', { class: 'eyebrow white' }, 'The first surgery'), h('p', { class: 'd1' }, 'October 1,'), h('p', { class: 'd2' }, '1926'), h('p', { class: 'd3' }, 'Boston, Massachusetts')), 908, 190, 330);
-      const cr = fine('Images from the current S.P.A.R.K.S. module.', 56, 598, 700);
+      // after the second review: the source of the Bovie image, as the client gave it
+      const cr = fine(h('span', null, 'Bovie unit: Raus, P. P. M., & Verhaert, P. D. E. M. (2018). Radiofrequency surgery: 3500 years old and still young. ', h('i', null, 'Orbit, 37'), '(3), 159–164. https://doi.org/10.1080/01676830.2017.1383469', h('br'), 'Portrait of Dr. Cushing: current S.P.A.R.K.S. module.'), 56, 596, 780);
       st.append(bg, hd, c1, c2, red, q, date, cr);
       ctx.timeline('first', { pre: [[bg, 0.05], [red, 0.3], [q, 0.9]], 0: [hd], 3: [[c1, 0.6], [c2, 4.6], cr], 7: [() => { q.classList.add('gone'); }, [date, 0.25]] });
     },
-    notes: { build: ['The question stays open on the red panel until the narrator gives the date.', 'The current module has no portrait of Bovie, so his card shows the unit he invented.'] }
+    notes: { build: ['The question stays open on the red panel until the narrator gives the date.', 'The current module has no portrait of Bovie, so his card shows the unit he invented.', 'After the second review: the credit line gives the source of the Bovie image, in the wording you supplied. It is also reference 7 on the References screen.'] }
   });
 
   /* 5.5 the history of electrosurgery */

@@ -22,7 +22,7 @@ window.POV_SB = {
   "title": "When was the first surgery performed using electrosurgery?",
   "status": "Keep",
   "notes": "",
-  "rev": ""
+  "rev": "second review: the source of the Bovie image is added under the cards and to the References screen."
  },
  "5.5": {
   "title": "The history of electrosurgery",
@@ -112,7 +112,7 @@ window.POV_SB = {
   "title": "Advanced bipolar energy devices",
   "status": "New (your comment)",
   "notes": "",
-  "rev": "new screen. You asked for a section opener before the advanced bipolar comparison."
+  "rev": "new screen (first review). Second review: the instrument tray photo is replaced by a surgeon and team during surgery."
  },
  "5.20": {
   "title": "Advanced bipolar devices",
@@ -196,7 +196,7 @@ window.POV_SB = {
   "title": "Surgical smoke",
   "status": "New (your text)",
   "notes": "Your text. Post-test question 16 is based on this screen.",
-  "rev": ""
+  "rev": "second review: new photo of a masked surgical team, in place of the photo with the older handpiece."
  },
  "5.34": {
   "title": "Spot the risks",
@@ -262,7 +262,7 @@ window.POV_SB = {
   "title": "Post-test",
   "status": "New (your comment)",
   "notes": "The 20 questions cover sections A to E. None covers the new section F yet. We can draft one or two questions on the unified energy system for your review if you would like the section tested.",
-  "rev": "pass mark confirmed at 8 out of 10."
+  "rev": "pass mark confirmed at 8 out of 10 (first review). Second review: questions and options shuffled; completion requires a pass."
  },
  "5.44b": {
   "title": "Post-test results",
@@ -274,7 +274,7 @@ window.POV_SB = {
   "title": "References",
   "status": "Update (your list)",
   "notes": "",
-  "rev": "your six references are added."
+  "rev": "your six references are added (first review). Second review: the Bovie image source and all 11 references of the current module are added."
  },
  "5.46": {
   "title": "Thank you",
